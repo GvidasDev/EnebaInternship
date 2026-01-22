@@ -1,0 +1,371 @@
+:root {
+  --bg: #4b1fb8;
+  --card: #210a5d;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --shadow: rgba(0, 0, 0, 0.28);
+  --lightblue: #55f0c5;
+  --green: #26e045;
+
+  --container-max: 1220px;
+  --container-pad: 18px;
+
+  --card-h: 640px;
+  --grid-gap: 16px;
+
+  --card-border: #4aa3ff;
+
+  --invert: brightness(0) invert(1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+img {
+  display: block;
+  object-fit: contain;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  background: var(--bg);
+  backdrop-filter: none;
+  border-bottom: none;
+}
+
+.headerInner,
+.content {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
+}
+
+.headerInner {
+  padding-top: 14px;
+  padding-bottom: 14px;
+
+  display: grid;
+  grid-template-columns: 160px 1fr 260px;
+  gap: 14px;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.brandLogo {
+  height: 40px;
+  width: auto;
+}
+
+.searchWithLang {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.searchWrap {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.664);
+  background: rgba(15, 6, 50, 0.25);
+  width: 100%;
+  max-width: 650px;
+  justify-self: start;
+  min-width: 0;
+}
+
+.searchIconImg,
+.headerIconImg,
+.likesIcon {
+  filter: var(--invert);
+}
+
+.searchIconImg {
+  width: 25px;
+  height: 25px;
+}
+
+.searchInput {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.searchInput::placeholder {
+  color: var(--muted);
+}
+
+.searchClear {
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.lang {
+  color: rgba(255,255,255,0.85);
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.headerIcons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.headerIconImg {
+  width: 25px;
+  height: 25px;
+}
+
+.headerAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.12);
+  display: grid;
+  place-items: center;
+}
+
+.content {
+  padding-top: 16px;
+  padding-bottom: 22px;
+}
+
+.resultsRow { margin: 10px 0 14px; }
+
+.resultsText {
+  color: rgba(255,255,255,0.85);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+  align-items: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 880px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid var(--card-border);
+  box-shadow: 0 18px 30px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  height: var(--card-h);
+}
+
+.coverWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cashbackBadge {
+  position: absolute;
+  bottom: 54px;
+  padding: 6px 10px;
+  background: rgba(85, 240, 197, 0.95);
+  color: #0b3d2e;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+  text-transform: uppercase;
+}
+
+.glassBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background: rgba(10, 6, 30, 0.35);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+
+.glassText {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+
+.body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.topText {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--text);
+  margin-bottom: 8px;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  min-height: calc(13px * 1.25 * 2);
+}
+
+.region {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--lightblue);
+  min-height: 16px;
+  margin-bottom: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.regionEmpty,
+.fromEmpty,
+.cashbackEmpty {
+  opacity: 0;
+}
+
+.fromRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.62);
+  min-height: 16px;
+}
+
+.disc {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.priceBlock {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.95);
+}
+
+.cashbackText {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--green);
+  min-height: 16px;
+}
+
+.likes {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.7);
+}
+
+.likesIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.likesCount {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.muted {
+  padding: 14px 6px;
+  color: var(--muted);
+  font-weight: 700;
+}
